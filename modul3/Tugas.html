@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FYA Digital Solution</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root { --brand:#5b5bd6; --brand-dark:#3730a3; --accent:#22c55e; }
+    html { scroll-behavior:smooth; scroll-padding-top:80px; }
+    body { font-family:Arial,sans-serif; overflow-x:hidden; }
+    .navbar { background:rgba(15,23,42,.92)!important; backdrop-filter:blur(12px); }
+    .hero {
+      min-height:92vh; display:flex; align-items:center; color:#fff;
+      background:
+        radial-gradient(circle at 20% 20%,rgba(255,255,255,.18),transparent 28%),
+        radial-gradient(circle at 85% 80%,rgba(34,197,94,.30),transparent 28%),
+        linear-gradient(135deg,#0f172a,#312e81 48%,#5b5bd6);
+    }
+    .hero-card { background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); border-radius:24px; backdrop-filter:blur(14px); }
+    .typing { color:#86efac; border-right:3px solid #86efac; }
+    .section-title { font-weight:800; letter-spacing:-.03em; }
+    .card-modern { border:0; border-radius:20px; box-shadow:0 14px 34px rgba(15,23,42,.10); transition:.25s ease; }
+    .card-modern:hover { transform:translateY(-8px); box-shadow:0 22px 48px rgba(15,23,42,.16); }
+    .service-card { overflow:hidden; }
+    .service-card img { height:220px; object-fit:cover; }
+    .service-tag { position:absolute; top:14px; left:14px; z-index:2; }
+    .btn-brand { color:#fff; background:var(--brand); border-color:var(--brand); }
+    .btn-brand:hover { color:#fff; background:var(--brand-dark); border-color:var(--brand-dark); transform:translateY(-2px); }
+    .filter-btn.active { color:#fff; background:var(--brand); border-color:var(--brand); }
+    .icon-box { width:52px; height:52px; display:grid; place-items:center; color:#fff; border-radius:16px; background:linear-gradient(135deg,var(--brand),var(--accent)); }
+    .table-wrap { overflow:hidden; border-radius:18px; box-shadow:0 14px 30px rgba(15,23,42,.08); }
+    .contact-box { border-radius:24px; background:linear-gradient(135deg,rgba(91,91,214,.09),rgba(34,197,94,.09)); }
+    #backToTop { position:fixed; right:20px; bottom:20px; z-index:1050; display:none; width:46px; height:46px; border-radius:50%; }
+    footer { background:#0f172a; }
+    [data-bs-theme="dark"] body { background:#0b1120; }
+    [data-bs-theme="dark"] .bg-light { background:#111827!important; }
+    @media(max-width:991px){ .hero{min-height:auto;padding:130px 0 80px;} }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90">
+
+<nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#home">Bang AL <span class="text-info">Digital</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonial">Testimonial</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <button id="themeToggle" class="btn btn-outline-light ms-lg-3" type="button" title="Ganti tema">
+        <i class="bi bi-moon-stars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header id="home" class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="badge rounded-pill text-bg-light text-dark px-3 py-2 mb-4"><i class="bi bi-stars me-2"></i>Solusi Digital Modern</span>
+        <h1 class="display-3 fw-bold mb-3">Bangun Identitas Digital yang <span id="typingText" class="typing"></span></h1>
+        <p class="lead text-white-50 mb-4">Kami membantu bisnis berkembang melalui website responsif, desain UI/UX profesional, dan konsultasi teknologi.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#services" class="btn btn-warning btn-lg px-4"><i class="bi bi-grid me-2"></i>Lihat Layanan</a>
+          <a href="#contact" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-chat-dots me-2"></i>Konsultasi</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-card p-4 shadow-lg">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div><small class="text-white-50">Project Overview</small><h3 class="mb-0">Bang AL Digital</h3></div>
+            <div class="icon-box"><i class="bi bi-rocket-takeoff fs-4"></i></div>
+          </div>
+          <div class="row g-3">
+            <div class="col-6"><div class="p-3 rounded-4 bg-white bg-opacity-10"><div class="fs-3 fw-bold">50+</div><small>Proyek</small></div></div>
+            <div class="col-6"><div class="p-3 rounded-4 bg-white bg-opacity-10"><div class="fs-3 fw-bold">98%</div><small>Kepuasan</small></div></div>
+            <div class="col-12"><div class="p-3 rounded-4 bg-white bg-opacity-10"><div class="d-flex justify-content-between mb-2"><span>Progress Project</span><span>85%</span></div><div class="progress" style="height:10px"><div class="progress-bar bg-success" style="width:85%"></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about" class="py-5">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <span class="badge text-bg-primary mb-3">ABOUT US</span>
+        <h2 class="section-title display-6">Tentang Perusahaan</h2>
+        <p class="text-secondary">FYA Digital Solution menyediakan solusi digital yang modern, efektif, dan mudah digunakan.</p>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <div class="col-6 col-lg-3"><div class="card card-modern text-center p-4 h-100"><i class="bi bi-briefcase fs-1 text-primary"></i><div class="display-6 fw-bold counter" data-target="50">0</div><span class="text-secondary">Proyek</span></div></div>
+        <div class="col-6 col-lg-3"><div class="card card-modern text-center p-4 h-100"><i class="bi bi-people fs-1 text-success"></i><div class="display-6 fw-bold counter" data-target="25">0</div><span class="text-secondary">Tim</span></div></div>
+        <div class="col-6 col-lg-3"><div class="card card-modern text-center p-4 h-100"><i class="bi bi-award fs-1 text-warning"></i><div class="display-6 fw-bold counter" data-target="8">0</div><span class="text-secondary">Penghargaan</span></div></div>
+        <div class="col-6 col-lg-3"><div class="card card-modern text-center p-4 h-100"><i class="bi bi-emoji-smile fs-1 text-danger"></i><div class="display-6 fw-bold counter" data-target="98">0</div><span class="text-secondary">Kepuasan</span></div></div>
+      </div>
+
+      <div class="table-responsive table-wrap">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="table-dark"><tr><th>Informasi</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            <tr><td>Nama Perusahaan</td><td>FYA Digital Solution</td></tr>
+            <tr><td>Tahun Berdiri</td><td>2024</td></tr>
+            <tr><td>Jumlah Karyawan</td><td>25 orang</td></tr>
+            <tr><td>Lokasi Kantor</td><td>Bontang, Kalimantan Timur</td></tr>
+            <tr><td>Bidang Usaha</td><td>Web Development, UI/UX Design, dan IT Consulting</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="py-5 bg-light">
+    <div class="container py-4">
+      <div class="text-center mb-4">
+        <span class="badge text-bg-success mb-3">OUR SERVICES</span>
+        <h2 class="section-title display-6">Layanan Unggulan</h2>
+        <p class="text-secondary">Klik kategori untuk menyaring layanan.</p>
+      </div>
+
+      <div class="d-flex justify-content-center flex-wrap gap-2 mb-5">
+        <button class="btn btn-outline-primary filter-btn active" data-filter="all">Semua</button>
+        <button class="btn btn-outline-primary filter-btn" data-filter="web">Web</button>
+        <button class="btn btn-outline-primary filter-btn" data-filter="design">Design</button>
+        <button class="btn btn-outline-primary filter-btn" data-filter="consulting">Consulting</button>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 service-item" data-category="web">
+          <div class="card card-modern service-card h-100 position-relative">
+            <span class="badge text-bg-primary service-tag">Web</span>
+            <img src="https://picsum.photos/seed/webdev/800/520" class="card-img-top" alt="Web Development">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="icon-box mb-3"><i class="bi bi-code-slash fs-4"></i></div>
+              <h4>Web Development</h4>
+              <p class="text-secondary">Pembuatan website responsif, aman, cepat, dan mudah dikelola.</p>
+              <button class="btn btn-brand mt-auto detail-btn" data-title="Web Development" data-description="Website company profile, toko online, dan aplikasi web responsif." data-price="Mulai dari Rp3.500.000" data-bs-toggle="modal" data-bs-target="#serviceModal">Selengkapnya</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 service-item" data-category="design">
+          <div class="card card-modern service-card h-100 position-relative">
+            <span class="badge text-bg-success service-tag">Design</span>
+            <img src="https://picsum.photos/seed/uiux/800/520" class="card-img-top" alt="UI UX Design">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="icon-box mb-3"><i class="bi bi-palette fs-4"></i></div>
+              <h4>UI/UX Design</h4>
+              <p class="text-secondary">Perancangan antarmuka modern, konsisten, dan nyaman digunakan.</p>
+              <button class="btn btn-brand mt-auto detail-btn" data-title="UI/UX Design" data-description="Wireframe, prototype, dan desain antarmuka responsif." data-price="Mulai dari Rp2.000.000" data-bs-toggle="modal" data-bs-target="#serviceModal">Selengkapnya</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 service-item" data-category="consulting">
+          <div class="card card-modern service-card h-100 position-relative">
+            <span class="badge text-bg-warning service-tag">Consulting</span>
+            <img src="https://picsum.photos/seed/consulting/800/520" class="card-img-top" alt="IT Consulting">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="icon-box mb-3"><i class="bi bi-lightbulb fs-4"></i></div>
+              <h4>IT Consulting</h4>
+              <p class="text-secondary">Analisis kebutuhan, pemilihan teknologi, dan strategi transformasi digital.</p>
+              <button class="btn btn-brand mt-auto detail-btn" data-title="IT Consulting" data-description="Pendampingan pemilihan teknologi dan perencanaan implementasi sistem." data-price="Mulai dari Rp1.500.000" data-bs-toggle="modal" data-bs-target="#serviceModal">Selengkapnya</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonial" class="py-5">
+    <div class="container py-4">
+      <div class="text-center mb-5"><span class="badge text-bg-warning mb-3">TESTIMONIAL</span><h2 class="section-title display-6">Apa Kata Klien?</h2></div>
+      <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active"><div class="card card-modern p-5 text-center"><div class="text-warning fs-4 mb-3">★★★★★</div><p class="lead">“Website perusahaan kami menjadi lebih profesional dan cepat.”</p><strong>Andi Pratama</strong><span class="text-secondary">Direktur PT Maju Digital</span></div></div>
+          <div class="carousel-item"><div class="card card-modern p-5 text-center"><div class="text-warning fs-4 mb-3">★★★★★</div><p class="lead">“Desain aplikasinya modern dan mudah digunakan.”</p><strong>Siti Rahma</strong><span class="text-secondary">Product Manager</span></div></div>
+          <div class="carousel-item"><div class="card card-modern p-5 text-center"><div class="text-warning fs-4 mb-3">★★★★★</div><p class="lead">“Konsultasinya jelas dan sangat membantu bisnis kami.”</p><strong>Rizky Maulana</strong><span class="text-secondary">Pemilik UMKM</span></div></div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next"><span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-5 bg-light">
+    <div class="container py-4">
+      <div class="contact-box p-4 p-lg-5">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5">
+            <span class="badge text-bg-primary mb-3">CONTACT</span>
+            <h2 class="section-title display-6">Mari Diskusikan Proyek Anda</h2>
+            <p class="text-secondary">Form ini memiliki validasi dan notifikasi interaktif.</p>
+            <p><i class="bi bi-envelope text-primary me-2"></i>info@fyadigital.com</p>
+            <p><i class="bi bi-telephone text-success me-2"></i>0812-3456-7890</p>
+          </div>
+          <div class="col-lg-7">
+            <form id="contactForm" class="needs-validation" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="nama">Nama</label><input class="form-control" id="nama" required><div class="invalid-feedback">Nama wajib diisi.</div></div>
+                <div class="col-md-6"><label class="form-label" for="email">Email</label><input type="email" class="form-control" id="email" required><div class="invalid-feedback">Email tidak valid.</div></div>
+                <div class="col-12"><label class="form-label" for="layanan">Layanan</label><select class="form-select" id="layanan" required><option value="">Pilih layanan</option><option>Web Development</option><option>UI/UX Design</option><option>IT Consulting</option></select><div class="invalid-feedback">Pilih layanan.</div></div>
+                <div class="col-12"><label class="form-label" for="pesan">Pesan</label><textarea class="form-control" id="pesan" rows="5" required></textarea><div class="invalid-feedback">Pesan wajib diisi.</div></div>
+                <div class="col-12"><button class="btn btn-brand btn-lg w-100" type="submit"><i class="bi bi-send me-2"></i>Kirim Pesan</button></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="text-white py-4">
+  <div class="container text-center">
+    <h5 class="fw-bold">FYA Digital Solution</h5>
+    <p class="text-white-50 mb-2">Web Development · UI/UX Design · IT Consulting</p>
+    <div class="d-flex justify-content-center gap-3 mb-3"><a class="text-white" href="#"><i class="bi bi-instagram"></i></a><a class="text-white" href="#"><i class="bi bi-linkedin"></i></a><a class="text-white" href="#"><i class="bi bi-github"></i></a></div>
+    <small>&copy; <span id="tahun"></span> FYA Digital Solution.</small>
+  </div>
+</footer>
+
+<div class="modal fade" id="serviceModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header"><h5 class="modal-title" id="modalTitle">Detail Layanan</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body"><p id="modalDescription" class="text-secondary"></p><div class="alert alert-primary mb-0"><strong id="modalPrice"></strong></div></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button><a href="#contact" class="btn btn-brand" data-bs-dismiss="modal">Konsultasi</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <div id="successToast" class="toast text-bg-success border-0"><div class="d-flex"><div class="toast-body">Pesan berhasil dikirim.</div><button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div>
+</div>
+
+<button id="backToTop" class="btn btn-brand shadow" type="button"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const typingText=document.getElementById('typingText');
+  const words=['Profesional','Interaktif','Responsif'];
+  let wi=0,ci=0,deleting=false;
+  function typeEffect(){
+    const w=words[wi];
+    typingText.textContent=deleting?w.substring(0,ci-1):w.substring(0,ci+1);
+    ci+=deleting?-1:1;
+    if(!deleting&&ci===w.length){deleting=true;setTimeout(typeEffect,1100);return;}
+    if(deleting&&ci===0){deleting=false;wi=(wi+1)%words.length;}
+    setTimeout(typeEffect,deleting?65:110);
+  }
+  typeEffect();
+
+  const html=document.documentElement;
+  const themeToggle=document.getElementById('themeToggle');
+  const saved=localStorage.getItem('theme');
+  if(saved){html.setAttribute('data-bs-theme',saved);updateIcon(saved);}
+  themeToggle.addEventListener('click',()=>{
+    const next=html.getAttribute('data-bs-theme')==='dark'?'light':'dark';
+    html.setAttribute('data-bs-theme',next);localStorage.setItem('theme',next);updateIcon(next);
+  });
+  function updateIcon(theme){themeToggle.innerHTML=theme==='dark'?'<i class="bi bi-sun"></i>':'<i class="bi bi-moon-stars"></i>';}
+
+  let counterStarted=false;
+  function startCounter(){
+    if(counterStarted)return;
+    if(document.getElementById('about').getBoundingClientRect().top<innerHeight-120){
+      counterStarted=true;
+      document.querySelectorAll('.counter').forEach(c=>{
+        const target=Number(c.dataset.target);let value=0;
+        const timer=setInterval(()=>{value+=Math.max(1,Math.ceil(target/60));if(value>=target){value=target;clearInterval(timer);}c.textContent=target===98?value+'%':value+'+';},30);
+      });
+    }
+  }
+  addEventListener('scroll',startCounter);startCounter();
+
+  document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter=btn.dataset.filter;
+    document.querySelectorAll('.service-item').forEach(item=>item.style.display=filter==='all'||item.dataset.category===filter?'':'none');
+  }));
+
+  document.querySelectorAll('.detail-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    document.getElementById('modalTitle').textContent=btn.dataset.title;
+    document.getElementById('modalDescription').textContent=btn.dataset.description;
+    document.getElementById('modalPrice').textContent=btn.dataset.price;
+  }));
+
+  const form=document.getElementById('contactForm');
+  const toast=new bootstrap.Toast(document.getElementById('successToast'));
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!form.checkValidity()){e.stopPropagation();form.classList.add('was-validated');return;}
+    toast.show();form.reset();form.classList.remove('was-validated');
+  });
+
+  const back=document.getElementById('backToTop');
+  addEventListener('scroll',()=>back.style.display=scrollY>500?'inline-grid':'none');
+  back.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+  document.getElementById('tahun').textContent=new Date().getFullYear();
+
+  document.querySelectorAll('.navbar .nav-link').forEach(link=>link.addEventListener('click',()=>{
+    const menu=document.getElementById('navbarMenu');
+    if(menu.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(menu).hide();
+  }));
+</script>
+</body>
+</html>
