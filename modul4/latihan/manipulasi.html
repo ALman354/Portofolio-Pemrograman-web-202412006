@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Latihan Manipulasi DOM</title>
+
+    <style>
+        body {
+            margin-top: 50px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #judul {
+            color: steelblue;
+        }
+
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 id="judul">
+        Selamat Datang di Praktikum JavaScript
+    </h1>
+
+    <button
+        type="button"
+        onclick="ubahTeks()"
+    >
+        Ubah Teks Judul
+    </button>
+
+    <script>
+        function ubahTeks() {
+            var elemenJudul =
+                document.getElementById("judul");
+
+            elemenJudul.innerHTML =
+                "Teks Berhasil Diubah!";
+
+            elemenJudul.style.color =
+                "crimson";
+
+            elemenJudul.style.fontSize =
+                "36px";
+        }
+    </script>
+</body>
+</html>

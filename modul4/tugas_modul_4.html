@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Elektronik Cepat</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f6fb;
+            color: #1f2937;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 28px 16px;
+            color: white;
+            text-align: center;
+            background: linear-gradient(135deg, #155eef, #0b3b91);
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        #waktu {
+            font-weight: bold;
+        }
+
+        main {
+            width: min(1100px, 92%);
+            margin: 28px auto;
+        }
+
+        .grid-produk {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            padding: 22px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+        }
+
+        .gambar-produk {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border: 1px solid #d6dce5;
+            border-radius: 12px;
+        }
+
+        .navigasi-gambar {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        button {
+            padding: 10px 16px;
+            color: white;
+            background: #155eef;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0b3b91;
+        }
+
+        .produk-item {
+            width: 100%;
+            margin-bottom: 10px;
+            text-align: left;
+            color: #1f2937;
+            background: #eef4ff;
+            border: 1px solid #c9d8ff;
+        }
+
+        .produk-item:hover,
+        .produk-item.aktif {
+            color: white;
+            background: #155eef;
+        }
+
+        .harga {
+            color: #138a4b;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .form-pesan,
+        .struk {
+            margin-top: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #b9c2cf;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .tombol-pesan {
+            margin-top: 16px;
+            background: #138a4b;
+        }
+
+        .tombol-pesan:hover {
+            background: #0d6b39;
+        }
+
+        .pesan-error {
+            display: none;
+            margin-bottom: 14px;
+            padding: 12px;
+            color: #8a1c1c;
+            background: #ffe4e4;
+            border: 1px solid #f4a7a7;
+            border-radius: 8px;
+        }
+
+        .struk {
+            display: none;
+            border-left: 6px solid #138a4b;
+        }
+
+        .struk table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .struk th,
+        .struk td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #d9dee7;
+        }
+
+        .struk th {
+            width: 35%;
+            background: #f5f7fa;
+        }
+
+        @media (max-width: 760px) {
+            .grid-produk,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gambar-produk {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Toko Elektronik Cepat</h1>
+        <p>Mini E-commerce Product Page</p>
+        <div id="waktu">Memuat tanggal dan waktu...</div>
+    </header>
+
+    <main>
+        <section class="grid-produk">
+            <div class="panel">
+                <h2>Display Produk</h2>
+
+                <img
+                    id="gambarProduk"
+                    class="gambar-produk"
+                    src=""
+                    alt="Gambar produk"
+                >
+
+                <div class="navigasi-gambar">
+                    <button type="button" onclick="gantiGambar(-1)">
+                        Previous
+                    </button>
+
+                    <button type="button" onclick="gantiGambar(1)">
+                        Next
+                    </button>
+                </div>
+
+                <h2 id="namaProduk"></h2>
+                <p id="hargaProduk" class="harga"></p>
+            </div>
+
+            <aside class="panel">
+                <h2>Daftar Produk</h2>
+                <div id="daftarProduk"></div>
+            </aside>
+        </section>
+
+        <section class="panel form-pesan">
+            <h2>Form Pemesanan</h2>
+
+            <div id="pesanError" class="pesan-error"></div>
+
+            <div class="form-grid">
+                <div>
+                    <label for="namaPemesan">Nama Pemesan</label>
+                    <input
+                        type="text"
+                        id="namaPemesan"
+                        placeholder="Masukkan nama"
+                    >
+                </div>
+
+                <div>
+                    <label for="jumlahPesan">Jumlah Pesan</label>
+                    <input
+                        type="number"
+                        id="jumlahPesan"
+                        min="1"
+                        placeholder="Masukkan jumlah"
+                    >
+                </div>
+
+                <div>
+                    <label for="kodePromo">Kode Promo</label>
+                    <input
+                        type="text"
+                        id="kodePromo"
+                        placeholder="Contoh: DISKON10"
+                    >
+                </div>
+            </div>
+
+            <button
+                type="button"
+                class="tombol-pesan"
+                onclick="prosesPesanan()"
+            >
+                Pesan Sekarang
+            </button>
+        </section>
+
+        <section id="struk" class="panel struk">
+            <h2>Struk Pesanan</h2>
+            <div id="isiStruk"></div>
+        </section>
+    </main>
+
+    <script>
+        /*
+         * Gambar dibuat sebagai data URL SVG agar program tetap berjalan
+         * tanpa bergantung pada gambar dari internet.
+         */
+        function buatGambar(warna, teks) {
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500">
+                    <rect width="100%" height="100%" fill="${warna}"/>
+                    <circle cx="400" cy="205" r="105" fill="white" opacity="0.92"/>
+                    <text
+                        x="400"
+                        y="220"
+                        text-anchor="middle"
+                        font-family="Arial"
+                        font-size="42"
+                        font-weight="bold"
+                        fill="${warna}"
+                    >${teks}</text>
+                    <text
+                        x="400"
+                        y="375"
+                        text-anchor="middle"
+                        font-family="Arial"
+                        font-size="26"
+                        fill="white"
+                    >Toko Elektronik Cepat</text>
+                </svg>
+            `;
+
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        // Array minimal tiga produk.
+        const produk = [
+            {
+                nama: "Laptop Gaming",
+                harga: 12500000,
+                url_gambar: [
+                    buatGambar("#155eef", "Laptop 1"),
+                    buatGambar("#0b3b91", "Laptop 2"),
+                    buatGambar("#12264f", "Laptop 3")
+                ]
+            },
+            {
+                nama: "Smartphone Pro",
+                harga: 7500000,
+                url_gambar: [
+                    buatGambar("#138a4b", "Phone 1"),
+                    buatGambar("#0d6b39", "Phone 2"),
+                    buatGambar("#084d2a", "Phone 3")
+                ]
+            },
+            {
+                nama: "Headphone Wireless",
+                harga: 850000,
+                url_gambar: [
+                    buatGambar("#c026d3", "Audio 1"),
+                    buatGambar("#86198f", "Audio 2"),
+                    buatGambar("#581c87", "Audio 3")
+                ]
+            }
+        ];
+
+        let indexProduk = 0;
+        let indexGambar = 0;
+
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                minimumFractionDigits: 0
+            }).format(angka);
+        }
+
+        function tampilkanWaktu() {
+            const sekarang = new Date();
+
+            const tanggal = sekarang.toLocaleDateString("id-ID", {
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            });
+
+            const jam = sekarang.toLocaleTimeString("id-ID");
+
+            document.getElementById("waktu").textContent =
+                tanggal + " | " + jam;
+        }
+
+        function tampilkanProduk() {
+            const produkAktif = produk[indexProduk];
+
+            document.getElementById("gambarProduk").src =
+                produkAktif.url_gambar[indexGambar];
+
+            document.getElementById("gambarProduk").alt =
+                produkAktif.nama;
+
+            document.getElementById("namaProduk").textContent =
+                produkAktif.nama;
+
+            document.getElementById("hargaProduk").textContent =
+                formatRupiah(produkAktif.harga);
+        }
+
+        function tampilkanDaftarProduk() {
+            const daftar = document.getElementById("daftarProduk");
+            daftar.innerHTML = "";
+
+            for (let i = 0; i < produk.length; i++) {
+                const tombol = document.createElement("button");
+                tombol.type = "button";
+                tombol.className =
+                    "produk-item" + (i === indexProduk ? " aktif" : "");
+
+                tombol.innerHTML =
+                    "<strong>" + produk[i].nama + "</strong><br>" +
+                    formatRupiah(produk[i].harga);
+
+                tombol.addEventListener("click", function () {
+                    pilihProduk(i);
+                });
+
+                daftar.appendChild(tombol);
+            }
+        }
+
+        function pilihProduk(index) {
+            indexProduk = index;
+            indexGambar = 0;
+
+            tampilkanProduk();
+            tampilkanDaftarProduk();
+        }
+
+        function gantiGambar(arah) {
+            const jumlahGambar = produk[indexProduk].url_gambar.length;
+
+            indexGambar += arah;
+
+            if (indexGambar >= jumlahGambar) {
+                indexGambar = 0;
+            }
+
+            if (indexGambar < 0) {
+                indexGambar = jumlahGambar - 1;
+            }
+
+            tampilkanProduk();
+        }
+
+        function buatOrderId() {
+            const angkaAcak =
+                Math.floor(Math.random() * 90000) + 10000;
+
+            return "INV-" + angkaAcak;
+        }
+
+        function escapeHTML(teks) {
+            return teks.replace(/[&<>"']/g, function (karakter) {
+                const peta = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                };
+
+                return peta[karakter];
+            });
+        }
+
+        function tampilkanError(pesan) {
+            const elemenError = document.getElementById("pesanError");
+
+            elemenError.textContent = pesan;
+            elemenError.style.display = "block";
+        }
+
+        function prosesPesanan() {
+            const namaInput = document.getElementById("namaPemesan");
+            const jumlahInput = document.getElementById("jumlahPesan");
+            const promoInput = document.getElementById("kodePromo");
+            const elemenError = document.getElementById("pesanError");
+
+            elemenError.style.display = "none";
+            elemenError.textContent = "";
+
+            const nama = namaInput.value.trim();
+            const jumlahTeks = jumlahInput.value.trim();
+            const jumlah = Number(jumlahTeks);
+            const kodePromo = promoInput.value.trim().toUpperCase();
+
+            if (nama === "") {
+                tampilkanError("Nama pemesan tidak boleh kosong.");
+                return;
+            }
+
+            if (jumlahTeks === "") {
+                tampilkanError("Jumlah pesan tidak boleh kosong.");
+                return;
+            }
+
+            if (!Number.isInteger(jumlah) || jumlah <= 0) {
+                tampilkanError(
+                    "Jumlah pesan harus berupa bilangan bulat lebih dari 0."
+                );
+                return;
+            }
+
+            const produkAktif = produk[indexProduk];
+            const subtotal = produkAktif.harga * jumlah;
+
+            let potongan = 0;
+
+            if (kodePromo === "DISKON10") {
+                potongan = subtotal * 0.10;
+            }
+
+            const totalAkhir = subtotal - potongan;
+            const orderId = buatOrderId();
+
+            document.getElementById("isiStruk").innerHTML = `
+                <table>
+                    <tr>
+                        <th>Order ID</th>
+                        <td>${orderId}</td>
+                    </tr>
+                    <tr>
+                        <th>Nama Pemesan</th>
+                        <td>${escapeHTML(nama)}</td>
+                    </tr>
+                    <tr>
+                        <th>Nama Produk</th>
+                        <td>${produkAktif.nama}</td>
+                    </tr>
+                    <tr>
+                        <th>Jumlah</th>
+                        <td>${jumlah}</td>
+                    </tr>
+                    <tr>
+                        <th>Subtotal</th>
+                        <td>${formatRupiah(subtotal)}</td>
+                    </tr>
+                    <tr>
+                        <th>Potongan</th>
+                        <td>${formatRupiah(potongan)}</td>
+                    </tr>
+                    <tr>
+                        <th>Total Akhir</th>
+                        <td><strong>${formatRupiah(totalAkhir)}</strong></td>
+                    </tr>
+                </table>
+            `;
+
+            const struk = document.getElementById("struk");
+            struk.style.display = "block";
+            struk.scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Menjalankan halaman pertama kali.
+        tampilkanWaktu();
+        setInterval(tampilkanWaktu, 1000);
+        tampilkanProduk();
+        tampilkanDaftarProduk();
+    </script>
+</body>
+</html>

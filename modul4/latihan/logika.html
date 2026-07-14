@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Latihan Logika Percabangan</title>
+</head>
+
+<body>
+    <h2>
+        Kalkulator Diskon Belanja
+    </h2>
+
+    <p>
+        Masukkan total belanja Anda:
+    </p>
+
+    <input
+        type="number"
+        id="totalBelanja"
+        placeholder="Contoh: 300000"
+    >
+
+    <button
+        type="button"
+        onclick="cekDiskon()"
+    >
+        Cek Diskon
+    </button>
+
+    <h3 id="hasil"></h3>
+
+    <script>
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat(
+                "id-ID",
+                {
+                    style: "currency",
+                    currency: "IDR",
+                    minimumFractionDigits: 0
+                }
+            ).format(angka);
+        }
+
+        function cekDiskon() {
+            var total = parseFloat(
+                document.getElementById(
+                    "totalBelanja"
+                ).value
+            );
+
+            var persenDiskon = 0;
+            var pesan = "";
+
+            if (isNaN(total) || total < 0) {
+                pesan =
+                    "Mohon masukkan total belanja yang valid.";
+            } else {
+                if (total > 250000) {
+                    persenDiskon = 15;
+                } else if (total >= 100000) {
+                    persenDiskon = 10;
+                }
+
+                var diskon =
+                    total * (persenDiskon / 100);
+
+                var totalBayar =
+                    total - diskon;
+
+                if (persenDiskon > 0) {
+                    pesan =
+                        "Anda mendapatkan diskon " +
+                        persenDiskon +
+                        "%.<br>" +
+                        "Potongan: <b>" +
+                        formatRupiah(diskon) +
+                        "</b><br>" +
+                        "Total bayar: <b>" +
+                        formatRupiah(totalBayar) +
+                        "</b>";
+                } else {
+                    pesan =
+                        "Anda tidak mendapatkan diskon.<br>" +
+                        "Total bayar: <b>" +
+                        formatRupiah(totalBayar) +
+                        "</b>";
+                }
+            }
+
+            document.getElementById(
+                "hasil"
+            ).innerHTML = pesan;
+        }
+    </script>
+</body>
+</html>

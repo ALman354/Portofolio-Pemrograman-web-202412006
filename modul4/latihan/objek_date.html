@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Latihan Jam Digital</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #tanggal {
+            margin-top: 30px;
+            font-size: 20px;
+        }
+
+        #jam {
+            margin-top: 10px;
+            color: darkblue;
+            font-family:
+                "Courier New",
+                monospace;
+            font-size: 42px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body onload="jalankanJam()">
+
+    <h2>
+        Tanggal dan Jam Digital Real-Time
+    </h2>
+
+    <div id="tanggal"></div>
+
+    <div id="jam"></div>
+
+    <script>
+        function updateJam() {
+            var sekarang =
+                new Date();
+
+            var jam =
+                sekarang.getHours();
+
+            var menit =
+                sekarang.getMinutes();
+
+            var detik =
+                sekarang.getSeconds();
+
+            jam =
+                (jam < 10 ? "0" : "") +
+                jam;
+
+            menit =
+                (menit < 10 ? "0" : "") +
+                menit;
+
+            detik =
+                (detik < 10 ? "0" : "") +
+                detik;
+
+            var waktuString =
+                jam +
+                ":" +
+                menit +
+                ":" +
+                detik;
+
+            var tanggalString =
+                sekarang.toLocaleDateString(
+                    "id-ID",
+                    {
+                        weekday: "long",
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric"
+                    }
+                );
+
+            document.getElementById(
+                "tanggal"
+            ).innerText =
+                tanggalString;
+
+            document.getElementById(
+                "jam"
+            ).innerText =
+                waktuString;
+        }
+
+        function jalankanJam() {
+            updateJam();
+
+            setInterval(
+                updateJam,
+                1000
+            );
+        }
+    </script>
+</body>
+</html>

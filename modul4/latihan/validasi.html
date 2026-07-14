@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Latihan Validasi Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+
+        input {
+            margin-bottom: 5px;
+            padding: 7px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>
+        Form Registrasi
+    </h2>
+
+    <form onsubmit="return validasi()">
+
+        <label for="nama">
+            Nama Lengkap:
+        </label>
+
+        <br>
+
+        <input
+            type="text"
+            id="nama"
+            name="nama"
+        >
+
+        <br>
+
+        <small
+            id="namaError"
+            class="error"
+        ></small>
+
+        <br><br>
+
+        <label for="email">
+            Alamat Email:
+        </label>
+
+        <br>
+
+        <input
+            type="email"
+            id="email"
+            name="email"
+        >
+
+        <br>
+
+        <small
+            id="emailError"
+            class="error"
+        ></small>
+
+        <br><br>
+
+        <input
+            type="submit"
+            value="Daftar"
+        >
+
+    </form>
+
+    <script>
+        function validasi() {
+            var inputNama =
+                document.getElementById(
+                    "nama"
+                ).value.trim();
+
+            var inputEmail =
+                document.getElementById(
+                    "email"
+                ).value.trim();
+
+            var namaError =
+                document.getElementById(
+                    "namaError"
+                );
+
+            var emailError =
+                document.getElementById(
+                    "emailError"
+                );
+
+            namaError.innerHTML = "";
+            emailError.innerHTML = "";
+
+            var valid = true;
+
+            if (inputNama === "") {
+                namaError.innerHTML =
+                    "Nama tidak boleh kosong!";
+
+                valid = false;
+            }
+
+            if (inputEmail === "") {
+                emailError.innerHTML =
+                    "Email tidak boleh kosong!";
+
+                valid = false;
+            }
+
+            if (valid === true) {
+                alert(
+                    "Registrasi berhasil!"
+                );
+            }
+
+            return valid;
+        }
+    </script>
+</body>
+</html>
