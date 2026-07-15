@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Latihan Objek String</title>
+</head>
+
+<body>
+    <h2>
+        Analisis Nama
+    </h2>
+
+    <input
+        type="text"
+        id="inputNama"
+        value="Fadhlulloh Yusron Almanshurin"
+    >
+
+    <button
+        type="button"
+        onclick="analisisNama()"
+    >
+        Analisis
+    </button>
+
+    <p id="hasilAnalisis"></p>
+
+    <script>
+        function analisisNama() {
+            var nama =
+                document.getElementById(
+                    "inputNama"
+                ).value.trim();
+
+            if (nama === "") {
+                document.getElementById(
+                    "hasilAnalisis"
+                ).innerHTML =
+                    "Nama tidak boleh kosong.";
+
+                return;
+            }
+
+            var hasil = "";
+
+            hasil +=
+                "Nama dalam huruf kapital: <b>" +
+                nama.toUpperCase() +
+                "</b><br>";
+
+            hasil +=
+                "Jumlah karakter: <b>" +
+                nama.length +
+                "</b> karakter<br>";
+
+            hasil +=
+                "Tiga karakter pertama: <b>" +
+                nama.substring(0, 3) +
+                "</b><br>";
+
+            hasil +=
+                "Nama dalam huruf kecil: <b>" +
+                nama.toLowerCase() +
+                "</b>";
+
+            document.getElementById(
+                "hasilAnalisis"
+            ).innerHTML = hasil;
+        }
+    </script>
+</body>
+</html>

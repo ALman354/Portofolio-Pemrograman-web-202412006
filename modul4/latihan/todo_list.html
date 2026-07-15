@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Latihan To-Do List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        input {
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .hapus {
+            margin-left: 10px;
+            color: white;
+            background-color: red;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>
+        To-Do List Sederhana
+    </h2>
+
+    <input
+        type="text"
+        id="inputTodo"
+        placeholder="Ketik tugas baru..."
+    >
+
+    <button
+        type="button"
+        onclick="tambahTugas()"
+    >
+        Tambah
+    </button>
+
+    <p
+        id="pesanError"
+        style="color: red;"
+    ></p>
+
+    <ul id="daftarTugas"></ul>
+
+    <script>
+        var tugas = [];
+
+        function tambahTugas() {
+            var inputElement =
+                document.getElementById(
+                    "inputTodo"
+                );
+
+            var isiTugas =
+                inputElement.value.trim();
+
+            if (isiTugas === "") {
+                document.getElementById(
+                    "pesanError"
+                ).innerHTML =
+                    "Tugas tidak boleh kosong.";
+
+                return;
+            }
+
+            document.getElementById(
+                "pesanError"
+            ).innerHTML = "";
+
+            tugas.push(isiTugas);
+
+            inputElement.value = "";
+
+            tampilkanDaftar();
+        }
+
+        function hapusTugas(index) {
+            tugas.splice(index, 1);
+
+            tampilkanDaftar();
+        }
+
+        function tampilkanDaftar() {
+            var daftarElement =
+                document.getElementById(
+                    "daftarTugas"
+                );
+
+            daftarElement.innerHTML = "";
+
+            for (
+                let i = 0;
+                i < tugas.length;
+                i++
+            ) {
+                daftarElement.innerHTML +=
+                    "<li>" +
+                    tugas[i] +
+                    "<button class='hapus' " +
+                    "onclick='hapusTugas(" +
+                    i +
+                    ")'>" +
+                    "Hapus" +
+                    "</button>" +
+                    "</li>";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Latihan Event Handling</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        #inputNama {
+            padding: 8px;
+            border: 2px solid #cccccc;
+            transition: border-color 0.3s;
+        }
+
+        #inputNama:focus {
+            border-color: dodgerblue;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>
+        Event onmouseover dan onmouseout
+    </h3>
+
+    <img
+        id="gambar"
+        src="https://placehold.co/200x150/e8e8e8/000000?text=Gambar+Awal"
+        alt="Gambar awal"
+        onmouseover="gantiGambar()"
+        onmouseout="kembalikanGambar()"
+    >
+
+    <hr>
+
+    <h3>
+        Event onfocus dan onchange
+    </h3>
+
+    <label for="inputNama">
+        Ketik Nama Anda:
+    </label>
+
+    <input
+        type="text"
+        id="inputNama"
+        onfocus="pesanFokus()"
+        onchange="tampilkanOutput()"
+    >
+
+    <p id="pesanFokus"></p>
+
+    <p>
+        Output:
+        <span id="hasil"></span>
+    </p>
+
+    <script>
+        function gantiGambar() {
+            document.getElementById("gambar").src =
+                "https://placehold.co/200x150/3498db/ffffff?text=Gambar+Kedua";
+        }
+
+        function kembalikanGambar() {
+            document.getElementById("gambar").src =
+                "https://placehold.co/200x150/e8e8e8/000000?text=Gambar+Awal";
+        }
+
+        function pesanFokus() {
+            document.getElementById("pesanFokus").innerHTML =
+                "Silakan masukkan nama lengkap Anda.";
+        }
+
+        function tampilkanOutput() {
+            var nilaiInput =
+                document.getElementById("inputNama").value;
+
+            document.getElementById("hasil").innerHTML =
+                "<b>" + nilaiInput + "</b>";
+        }
+    </script>
+</body>
+</html>

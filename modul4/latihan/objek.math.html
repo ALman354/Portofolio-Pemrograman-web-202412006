@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Latihan Objek Math</title>
+</head>
+
+<body>
+    <h2>Generator Angka Acak Tiga Digit</h2>
+
+    <p>
+        Klik tombol untuk menghasilkan angka acak
+        tiga digit antara 100 dan 999.
+    </p>
+
+    <button
+        type="button"
+        onclick="generateRandom()"
+    >
+        Hasilkan Angka
+    </button>
+
+    <h3>
+        Angka Anda:
+        <span id="angkaAcak">?</span>
+    </h3>
+
+    <script>
+        function generateRandom() {
+            var angka =
+                Math.floor(Math.random() * 900) + 100;
+
+            document.getElementById(
+                "angkaAcak"
+            ).innerText = angka;
+        }
+    </script>
+</body>
+</html>
